@@ -166,7 +166,6 @@ export function SiteFooter() {
             fill
             className="object-contain object-right"
             sizes="(max-width: 768px) 100vw, 45vw"
-            unoptimized
           />
         </div>
       </div>
@@ -179,7 +178,6 @@ export function SiteFooter() {
           height={535}
           className="h-auto w-full"
           sizes="100vw"
-          unoptimized
         />
       </div>
 

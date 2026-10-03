@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect } from "react";
 import type { Artwork } from "@/data/artworks";
 import { getCategoryLabel } from "@/data/categories";
@@ -104,12 +105,12 @@ export function ArtworkLightbox({ items, index, onClose, onChange }: Props) {
             >
               <Image
                 src={encodeURI(artwork.src)}
-                alt={artwork.title}
+                alt={artwork.alt}
                 fill
                 className="object-contain"
-                sizes="100vw"
-                priority
-                unoptimized
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                loading="eager"
+                fetchPriority="high"
               />
             </motion.div>
 
@@ -123,9 +124,15 @@ export function ArtworkLightbox({ items, index, onClose, onChange }: Props) {
             </button>
           </div>
 
-          <p className="px-4 pb-5 text-center text-sm text-white/60 md:px-8">
-            {artwork.description}
-          </p>
+          <div className="flex flex-col items-center gap-3 px-4 pb-5 text-center md:px-8">
+            <p className="max-w-3xl text-sm text-white/60">{artwork.description}</p>
+            <Link
+              href={`/obra/${artwork.slug}`}
+              className="text-sm text-white/80 underline-offset-4 hover:text-white hover:underline"
+            >
+              Ver página da obra
+            </Link>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

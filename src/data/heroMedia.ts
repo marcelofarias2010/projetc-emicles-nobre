@@ -24,7 +24,7 @@ const CAROUSEL_SLIDE_NUMBERS = [
 export const heroCarousel: HeroSlide[] = CAROUSEL_SLIDE_NUMBERS.map((n) => ({
   src: `/modalidades/carrousel/s${n}.jpg?${HERO_CACHE}`,
   srcMobile: `/modalidades/carrousel/mobile/s${n}.jpg?${HERO_CACHE}`,
-  alt: `Obra de Emicles Nogueira Nobre — slide ${n}`,
+  alt: `Obra de Emicles Nogueira Nobre, artista plástico e escultor em Brasília (DF) — destaque ${n + 1}`,
   label: String(n).padStart(2, "0"),
 }));
 

@@ -22,7 +22,6 @@ export function HomeTrajectoryTeaser() {
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 768px) 240px, 300px"
-                unoptimized
               />
             </div>
             <figcaption className="mt-3 text-xs uppercase tracking-[0.16em] text-ink-muted">

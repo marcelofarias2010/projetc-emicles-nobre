@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Fraunces, Outfit } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { biography } from "@/data/biography";
+import { defaultOgImage } from "@/lib/seo";
+import {
+  absoluteUrl,
+  artistImage,
+  defaultDescription,
+  defaultTitle,
+  keywords,
+  siteName,
+  siteUrl,
+  socialProfiles,
+} from "@/lib/site";
 import "./globals.css";
 
 const display = Fraunces({
@@ -17,27 +29,103 @@ const body = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Emicles Nogueira Nobre — Artes",
-    template: "%s | Emicles Nogueira Nobre",
+    default: defaultTitle,
+    template: `%s | ${siteName}`,
   },
-  description: biography.siteDescription,
-  icons: {
-    icon: [
-      { url: "/modalidades/abertura/nobre_abertura.png", type: "image/png" },
-    ],
-    apple: [{ url: "/modalidades/abertura/nobre_abertura.png", type: "image/png" }],
-  },
+  description: defaultDescription,
+  applicationName: siteName,
+  keywords,
+  authors: [{ name: biography.fullName }],
+  creator: biography.fullName,
+  publisher: siteName,
+  category: "arte",
   openGraph: {
-    title: "Emicles Nogueira Nobre — Artes",
-    description: biography.siteDescription,
-    locale: "pt_BR",
     type: "website",
+    locale: "pt_BR",
+    siteName,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [defaultOgImage],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [defaultOgImage.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { telephone: false },
+};
+
+const personId = `${siteUrl}/#artista`;
+
+/** Dados estruturados do site e do artista (schema.org). */
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#site`,
+      url: siteUrl,
+      name: siteName,
+      alternateName: biography.fullName,
+      description: defaultDescription,
+      inLanguage: "pt-BR",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: biography.fullName,
+      alternateName: [biography.shortName, "Nobre"],
+      url: siteUrl,
+      image: absoluteUrl(artistImage),
+      jobTitle: "Artista plástico e escultor",
+      description: biography.footerBlurb,
+      email: `mailto:${biography.email}`,
+      birthPlace: {
+        "@type": "Place",
+        name: biography.birthplace,
+      },
+      homeLocation: {
+        "@type": "Place",
+        name: "Sobradinho, Brasília (DF)",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Brasília",
+          addressRegion: "DF",
+          addressCountry: "BR",
+        },
+      },
+      knowsAbout: [
+        "Escultura",
+        "Escultura em bronze",
+        "Escultura em concreto",
+        "Escultura em sucata",
+        "Pintura",
+        "Desenho",
+        "Arte contemporânea",
+        "Arte pública",
+      ],
+      sameAs: socialProfiles,
+    },
+  ],
 };
 
 /**
- * Layout raiz do site com header, footer e Analytics da Vercel.
+ * Layout raiz do site com header, footer, dados estruturados e Analytics da Vercel.
  */
 export default function RootLayout({
   children,
@@ -45,8 +133,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable} h-full`}>
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable} h-full`}
+    >
       <body className="min-h-full flex flex-col antialiased">
+        <JsonLd data={siteJsonLd} />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

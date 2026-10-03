@@ -3,13 +3,13 @@ import Image from "next/image";
 type Props = {
   size?: number;
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 /**
  * Marca visual Nobre usada no cabeçalho, rodapé e ícones do site.
  */
-export function BrandMark({ size = 36, className = "", priority = false }: Props) {
+export function BrandMark({ size = 36, className = "", preload = false }: Props) {
   return (
     <Image
       src="/modalidades/abertura/nobre_abertura.png"
@@ -18,7 +18,7 @@ export function BrandMark({ size = 36, className = "", priority = false }: Props
       height={size}
       className={`shrink-0 rounded-sm object-contain ${className}`}
       style={{ width: size, height: size }}
-      priority={priority}
+      preload={preload}
     />
   );
 }

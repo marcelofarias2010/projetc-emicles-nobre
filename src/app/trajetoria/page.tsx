@@ -3,12 +3,19 @@ import Image from "next/image";
 import { TrajectoryTimeline } from "@/components/TrajectoryTimeline";
 import { featured } from "@/data/artworks";
 import { biography } from "@/data/biography";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Trajetória",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Trajetória do artista plástico Emicles Nogueira Nobre",
   description:
-    "Trajetória de Emicles Nogueira Nobre: do Ceará ao Brasil e ao exterior, da publicidade às artes plásticas.",
-};
+    "Biografia de Emicles Nogueira Nobre, artista plástico e escultor de Crateús (CE) radicado em Brasília (DF): exposições, prêmios, arte pública e mais de 50 anos de carreira.",
+  path: "/trajetoria",
+  type: "profile",
+  image: {
+    url: featured.artist,
+    alt: "Retrato de Emicles Nogueira Nobre, artista plástico e escultor em Brasília (DF)",
+  },
+});
 
 /**
  * Página de trajetória conforme o roteiro digitalizado do artista.
@@ -46,11 +53,11 @@ export default function TrajetoriaPage() {
           <div className="relative aspect-[3/4] overflow-hidden bg-line/40">
             <Image
               src={encodeURI(featured.artist)}
-              alt="Emicles Nogueira Nobre"
+              alt="Retrato de Emicles Nogueira Nobre, artista plástico e escultor em Brasília (DF)"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 40vw"
-              unoptimized
+              preload
             />
           </div>
           <p className="mt-4 text-sm text-ink-muted">{biography.portraitCaption}</p>

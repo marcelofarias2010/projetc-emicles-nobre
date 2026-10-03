@@ -51,7 +51,7 @@ export function SiteHeader() {
         <Link href="/" className="group flex min-w-0 items-center gap-2.5 md:gap-3">
           <BrandMark
             size={40}
-            priority
+            preload
             className={overHero ? "ring-white/35 shadow-[0_2px_10px_rgba(0,0,0,0.35)]" : "ring-line"}
           />
           <span className="min-w-0">

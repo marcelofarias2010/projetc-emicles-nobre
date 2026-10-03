@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { biography } from "@/data/biography";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contato",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contato — obras, exposições e visitas ao ateliê",
   description:
-    "Fale sobre obras, acervo e visitas. Emicles Nogueira Nobre reside no Condomínio Morada dos Nobres, em Sobradinho, DF.",
-};
+    "Fale com o artista plástico e escultor Emicles Nogueira Nobre sobre obras, exposições, projetos e visitas ao ateliê no Condomínio Morada dos Nobres, em Sobradinho, Brasília (DF).",
+  path: "/contato",
+});
 
 const whatsappHref = `https://wa.me/${biography.whatsapp}?text=${encodeURIComponent(
   "Olá, Emicles! Vi seu site e gostaria de conversar sobre sua arte.",

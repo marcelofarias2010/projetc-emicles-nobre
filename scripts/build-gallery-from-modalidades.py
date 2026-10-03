@@ -5,6 +5,10 @@ import json
 import re
 from pathlib import Path
 
+from PIL import Image
+
+ORIENTATION_TAG = 274
+
 ROOT = Path("public/modalidades")
 OUT = Path("src/data/gallery-from-modalidades.json")
 COVERS_OUT = Path("src/data/modality-covers.json")
@@ -48,6 +52,16 @@ def pretty_title(filename: str, label: str, index: int) -> str:
     return f"{label} {index}"
 
 
+def image_size(path: Path) -> tuple[int, int]:
+    """Retorna largura e altura já considerando a rotação EXIF (sem decodificar a imagem)."""
+    with Image.open(path) as im:
+        width, height = im.size
+        orientation = im.getexif().get(ORIENTATION_TAG, 1)
+    if orientation in (5, 6, 7, 8):
+        return height, width
+    return width, height
+
+
 def list_images(folder: Path) -> list[Path]:
     files = [
         f
@@ -82,12 +96,15 @@ def main() -> None:
             covers[category_id] = f"/modalidades/{folder_name}/{cover.name}"
 
         for i, f in enumerate(files, start=1):
+            width, height = image_size(f)
             items.append(
                 {
                     "id": f"{category_id}-{i:03d}",
                     "title": pretty_title(f.name, label, i),
                     "category": category_id,
                     "src": f"/modalidades/{folder_name}/{f.name}",
+                    "width": width,
+                    "height": height,
                     "year": None,
                     "page": i,
                     "source": f"public/modalidades/{folder_name}",

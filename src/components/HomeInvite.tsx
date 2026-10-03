@@ -12,12 +12,10 @@ export function HomeInvite() {
         <div className="relative mx-auto aspect-[3/4] w-full max-w-md md:max-w-none">
           <Image
             src="/modalidades/abertura/nobre_abertura.png"
-            alt="Emicles Nogueira Nobre — marca NOBRE"
+            alt="Emicles Nogueira Nobre, artista plástico e escultor em Brasília (DF) — marca NOBRE"
             fill
             className="object-contain"
             sizes="(max-width: 768px) 100vw, 42vw"
-            priority
-            unoptimized
           />
         </div>
 

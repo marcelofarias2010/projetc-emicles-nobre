@@ -21,16 +21,15 @@ export function CategoryShowcase() {
           transition={{ duration: 0.4, delay: index * 0.04 }}
         >
           <Link
-            href={`/galeria?categoria=${category.id}`}
+            href={`/galeria/${category.id}`}
             className="group relative block aspect-[700/500] overflow-hidden bg-deep"
           >
             <Image
               src={encodeURI(modalityCovers[category.id] ?? "/modalidades/abertura/banner.JPG")}
-              alt={category.label}
+              alt={`${category.seoTitle} — obras de Emicles Nogueira Nobre`}
               fill
               className="object-cover transition duration-700 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              unoptimized
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5 text-white">
