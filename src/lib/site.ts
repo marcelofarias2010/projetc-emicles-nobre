@@ -1,14 +1,16 @@
 import { biography } from "@/data/biography";
 
+/** Domínio oficial (nobrearts.com.br redireciona para o www). */
+const productionUrl = "https://www.nobrearts.com.br";
+
 /**
  * Resolve a URL pública do site.
- * Prioridade: NEXT_PUBLIC_SITE_URL (domínio próprio) → domínio de produção da Vercel → localhost.
+ * Prioridade: NEXT_PUBLIC_SITE_URL → domínio oficial (builds na Vercel) → localhost.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/+$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
+  if (process.env.VERCEL) return productionUrl;
   return "http://localhost:3000";
 }
 

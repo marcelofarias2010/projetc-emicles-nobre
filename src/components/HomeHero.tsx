@@ -91,7 +91,7 @@ export function HomeHero() {
           className="max-w-3xl text-sm leading-snug text-white drop-shadow md:text-xl"
           style={{ fontFamily: "var(--font-display), serif" }}
         >
-          Emicles Nogueira Nobre — artista plástico e escultor em Brasília (DF)
+          Emicles Nogueira Nobre — artista plástico e escultor
         </h1>
         <div className="mt-3 flex items-end justify-between gap-4">
           <div className="flex max-w-[70%] flex-wrap items-center gap-1.5">
