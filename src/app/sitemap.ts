@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { artworks } from "@/data/artworks";
 import { categories } from "@/data/categories";
+import { joaninha, joaninhaImages } from "@/data/joaninha";
 import { absoluteUrl, artistImage, siteUrl } from "@/lib/site";
 
 /**
@@ -29,6 +30,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.7,
+    },
+    {
+      url: `${siteUrl}${joaninha.path}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: joaninhaImages.map((image) => absoluteUrl(image.src)),
     },
   ];
 

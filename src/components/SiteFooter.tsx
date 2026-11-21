@@ -100,6 +100,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/joaninha" className="hover:text-white">
+                    Joaninha
+                  </Link>
+                </li>
+                <li>
                   <Link href="/contato" className="hover:text-white">
                     Contato
                   </Link>

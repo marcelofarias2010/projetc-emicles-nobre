@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CategoryShowcase } from "@/components/CategoryShowcase";
 import { HomeHero } from "@/components/HomeHero";
 import { HomeInvite } from "@/components/HomeInvite";
+import { HomeJoaninhaInvite } from "@/components/HomeJoaninhaInvite";
 import { HomeTrajectoryTeaser } from "@/components/HomeTrajectoryTeaser";
 import { buildPageMetadata } from "@/lib/seo";
 import { defaultDescription, defaultTitle } from "@/lib/site";
@@ -21,6 +22,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <HomeJoaninhaInvite />
       <HomeInvite />
       <HomeTrajectoryTeaser />
 

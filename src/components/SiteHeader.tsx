@@ -10,6 +10,7 @@ const links = [
   { href: "/", label: "Início" },
   { href: "/galeria", label: "Galeria" },
   { href: "/trajetoria", label: "Trajetória" },
+  { href: "/joaninha", label: "Joaninha" },
   { href: "/contato", label: "Contato" },
 ];
 
@@ -33,9 +34,10 @@ export function SiteHeader() {
   }, [pathname]);
 
   const isHome = pathname === "/";
+  const isJoaninha = pathname === "/joaninha";
   /** No hero, mantém faixa escura translúcida — evita texto branco sobre pintura clara */
-  const overHero = isHome && !scrolled && !open;
-  const solid = !isHome || scrolled || open;
+  const overHero = (isHome || isJoaninha) && !scrolled && !open;
+  const solid = !(isHome || isJoaninha) || scrolled || open;
 
   return (
     <header
