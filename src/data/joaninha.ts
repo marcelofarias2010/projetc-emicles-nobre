@@ -47,7 +47,7 @@ export const joaninhaStanzas: CordelStanza[] = [
     id: "s01",
     lines: [
       "Vou cantar num cordel",
-      "Com amor e com carinho",
+      "com amor e com carinho",
       "a vida de uma mulher",
       "que é flor do meu caminho",
       "Joana Nogueira Sardinha",
@@ -123,7 +123,7 @@ export const joaninhaStanzas: CordelStanza[] = [
   {
     id: "s08",
     lines: [
-      "Marido de fé casada",
+      "Marido, homem de fé",
       "companheiro de valor",
       "partiu e deixou saudade",
       "deixou o peito com dor",
@@ -226,7 +226,7 @@ export const joaninhaStanzas: CordelStanza[] = [
       "Deus não desampara, não",
       "preparou sua filha Joana",
       "pra cumprir sua missão",
-      "gerenciar o destino",
+      "guiar o destino",
       "dos filhos, com o coração.",
     ],
   },
@@ -332,7 +332,7 @@ export const joaninhaStanzas: CordelStanza[] = [
   {
     id: "s27",
     lines: [
-      "Amo você, vovó",
+      "Amo você, mamãe",
       "mãe Joana, Joaninha",
       "como assim eu lhe chamo",
       "minha flor, minha rainha",
