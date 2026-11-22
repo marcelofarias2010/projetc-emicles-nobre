@@ -138,7 +138,7 @@ export default function JoaninhaPage() {
             </h2>
             <p className="mt-3 text-ink-muted">{joaninha.subtitle}</p>
 
-            <div className="mt-12 space-y-10">
+            <div className="mt-12 space-y-12 md:space-y-14">
               {joaninhaStanzas.map((stanza, index) => (
                 <div key={stanza.id}>
                   {index === 14 && midImage && (
@@ -157,7 +157,7 @@ export default function JoaninhaPage() {
                     </figure>
                   )}
                   <p
-                    className="text-center text-lg leading-[1.85] text-ink md:text-xl"
+                    className="text-center text-[1.25rem] font-semibold leading-[2] tracking-[0.01em] text-[#12100e] sm:text-[1.35rem] md:text-[1.5rem] md:leading-[2.05]"
                     style={{ fontFamily: "var(--font-display), serif" }}
                   >
                     {stanza.lines.map((line, lineIndex) => (
@@ -171,7 +171,7 @@ export default function JoaninhaPage() {
             </div>
 
             <p
-              className="mt-14 text-right text-xl text-ink"
+              className="mt-14 text-right text-xl font-semibold text-[#12100e] md:text-2xl"
               style={{ fontFamily: "var(--font-display), serif" }}
             >
               — {joaninha.author}
