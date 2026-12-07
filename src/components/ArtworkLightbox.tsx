@@ -3,9 +3,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { Artwork } from "@/data/artworks";
 import { getCategoryLabel } from "@/data/categories";
+import { trackArtworkView } from "@/lib/analytics";
 
 type Props = {
   items: Artwork[];
@@ -20,6 +21,7 @@ type Props = {
 export function ArtworkLightbox({ items, index, onClose, onChange }: Props) {
   const open = index !== null;
   const artwork = index !== null ? items[index] : null;
+  const lastTrackedIdRef = useRef<string | null>(null);
 
   const go = useCallback(
     (delta: number) => {
@@ -44,6 +46,16 @@ export function ArtworkLightbox({ items, index, onClose, onChange }: Props) {
       window.removeEventListener("keydown", onKey);
     };
   }, [open, onClose, go]);
+
+  useEffect(() => {
+    if (!open || !artwork) {
+      if (!open) lastTrackedIdRef.current = null;
+      return;
+    }
+    if (lastTrackedIdRef.current === artwork.id) return;
+    lastTrackedIdRef.current = artwork.id;
+    trackArtworkView(artwork.title, getCategoryLabel(artwork.category));
+  }, [open, artwork]);
 
   return (
     <AnimatePresence>

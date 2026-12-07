@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Fraunces, Outfit } from "next/font/google";
+import { ConsentDefaultsScript } from "@/components/consent/ConsentDefaultsScript";
+import { ConsentRoot } from "@/components/consent/ConsentRoot";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -126,7 +127,7 @@ const siteJsonLd = {
 };
 
 /**
- * Layout raiz do site com header, footer, dados estruturados e Analytics da Vercel.
+ * Layout raiz: Consent Mode defaults → app com analytics condicionais ao consentimento.
  */
 export default function RootLayout({
   children,
@@ -140,11 +141,13 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable} h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">
-        <JsonLd data={siteJsonLd} />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <Analytics />
+        <ConsentDefaultsScript />
+        <ConsentRoot>
+          <JsonLd data={siteJsonLd} />
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </ConsentRoot>
       </body>
     </html>
   );

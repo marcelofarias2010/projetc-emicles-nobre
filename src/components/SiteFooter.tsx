@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedOutboundLink } from "@/components/analytics/TrackedOutboundLink";
 import { biography } from "@/data/biography";
+import { ManageCookiesButton } from "./consent/ManageCookiesButton";
 import { BrandMark } from "./BrandMark";
 
 const whatsappHref = `https://wa.me/${biography.whatsapp}?text=${encodeURIComponent(
@@ -127,37 +129,43 @@ export function SiteFooter() {
                   </a>
                 </li>
                 <li>
-                  <a
+                  <TrackedOutboundLink
                     href="https://www.instagram.com/emiclesnogueiranobre/"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2.5 hover:text-white"
+                    eventName="instagram_click"
+                    linkLocation="footer"
                   >
                     <InstagramIcon className="h-4 w-4 shrink-0 text-white/70" />
                     Instagram
-                  </a>
+                  </TrackedOutboundLink>
                 </li>
                 <li>
-                  <a
+                  <TrackedOutboundLink
                     href="https://www.instagram.com/emicles.nobre/"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2.5 hover:text-white"
+                    eventName="instagram_click"
+                    linkLocation="footer"
                   >
                     <InstagramIcon className="h-4 w-4 shrink-0 text-white/70" />
                     Instagram (atelier)
-                  </a>
+                  </TrackedOutboundLink>
                 </li>
                 <li>
-                  <a
+                  <TrackedOutboundLink
                     href={whatsappHref}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2.5 hover:text-white"
+                    eventName="whatsapp_click"
+                    linkLocation="footer"
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                     WhatsApp
-                  </a>
+                  </TrackedOutboundLink>
                 </li>
               </ul>
             </div>
@@ -186,13 +194,17 @@ export function SiteFooter() {
         />
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-2 border-t border-white/10 px-4 py-5 text-center text-xs text-white/40 sm:flex-row sm:gap-3 md:px-8">
+      <div className="flex flex-col items-center justify-center gap-2 border-t border-white/10 px-4 py-5 text-center text-xs text-white/40 sm:flex-row sm:flex-wrap sm:gap-3 md:px-8">
         <span className="inline-flex items-center gap-2.5">
           <BrandMark size={22} className="ring-white/25" />
           <span>
             © {new Date().getFullYear()} {biography.fullName}. {biography.copyrightNote}
           </span>
         </span>
+        <span className="hidden text-white/20 sm:inline" aria-hidden>
+          ·
+        </span>
+        <ManageCookiesButton className="text-white/55 underline-offset-4 transition hover:text-white hover:underline" />
         <span className="hidden text-white/20 sm:inline" aria-hidden>
           ·
         </span>
