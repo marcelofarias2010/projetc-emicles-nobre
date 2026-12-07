@@ -1,6 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import {
+  isContactUiSuccess,
+  shouldTrackContactSubmit,
+  trackContactFormSubmitSuccess,
+  type ContactApiResult,
+} from "@/lib/analytics";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -34,12 +40,17 @@ export function ContactForm() {
         }),
       });
 
-      const result = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+      const result = (await response.json()) as ContactApiResult;
 
-      if (!response.ok || !result.ok) {
+      if (!isContactUiSuccess(response.ok, result)) {
         setStatus("error");
         setFeedback(result.error || "Não foi possível enviar. Tente novamente.");
         return;
+      }
+
+      // Conversão somente com envio real (`delivered`); honeypot não rastreia.
+      if (shouldTrackContactSubmit(response.ok, result)) {
+        trackContactFormSubmitSuccess();
       }
 
       setStatus("success");

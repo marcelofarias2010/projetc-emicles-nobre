@@ -20,9 +20,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Dados inválidos." }, { status: 400 });
   }
 
-  // Honeypot anti-spam — bots preenchem campos ocultos
+  // Honeypot anti-spam — bots preenchem campos ocultos.
+  // Resposta de sucesso visual sem `delivered` (não gera conversão no frontend).
   if (body.website && body.website.trim().length > 0) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: true,
+      message: "Mensagem enviada com sucesso. Em breve entraremos em contato.",
+    });
   }
 
   const name = body.name?.trim() ?? "";
@@ -78,6 +82,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
+      delivered: true,
       message: "Mensagem enviada com sucesso. Em breve entraremos em contato.",
     });
   } catch {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TrackedOutboundLink } from "@/components/analytics/TrackedOutboundLink";
 import { ContactForm } from "@/components/ContactForm";
 import { biography } from "@/data/biography";
 import { buildPageMetadata } from "@/lib/seo";
@@ -82,11 +83,13 @@ export default function ContatoPage() {
               </a>
             </p>
 
-            <a
+            <TrackedOutboundLink
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
               className="mt-5 inline-flex items-center gap-3 border border-[#25D366]/40 bg-[#25D366]/10 px-4 py-3 text-[#128C7E] transition hover:bg-[#25D366]/20"
+              eventName="whatsapp_click"
+              linkLocation="contact"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
                 <WhatsAppIcon className="h-6 w-6" />
@@ -97,7 +100,7 @@ export default function ContatoPage() {
                   {biography.whatsappDisplay} — mensagem direta
                 </span>
               </span>
-            </a>
+            </TrackedOutboundLink>
 
             <p className="mt-4 max-w-md text-sm text-ink-muted">
               {biography.residence}. Aos {biography.age} anos, o artista mantém a
@@ -124,39 +127,45 @@ export default function ContatoPage() {
                 </a>
               </li>
               <li>
-                <a
+                <TrackedOutboundLink
                   className="underline-offset-4 hover:text-ink hover:underline"
                   href="https://www.instagram.com/emiclesnogueiranobre/"
                   target="_blank"
                   rel="noreferrer"
+                  eventName="instagram_click"
+                  linkLocation="contact"
                 >
                   Instagram — @emiclesnogueiranobre
-                </a>
+                </TrackedOutboundLink>
               </li>
               <li>
-                <a
+                <TrackedOutboundLink
                   className="underline-offset-4 hover:text-ink hover:underline"
                   href="https://www.instagram.com/emicles.nobre/"
                   target="_blank"
                   rel="noreferrer"
+                  eventName="instagram_click"
+                  linkLocation="contact"
                 >
                   Instagram — @emicles.nobre
-                </a>
+                </TrackedOutboundLink>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <a
+      <TrackedOutboundLink
         href={whatsappHref}
         target="_blank"
         rel="noreferrer"
         aria-label="Conversar no WhatsApp com Emicles Nogueira Nobre"
         className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#20bd5a] md:bottom-8 md:right-8"
+        eventName="whatsapp_click"
+        linkLocation="contact_fab"
       >
         <WhatsAppIcon className="h-7 w-7" />
-      </a>
+      </TrackedOutboundLink>
     </div>
   );
 }

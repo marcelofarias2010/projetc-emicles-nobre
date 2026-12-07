@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArtworkPageViewTracker } from "@/components/analytics/ArtworkPageViewTracker";
+import { TrackedOutboundLink } from "@/components/analytics/TrackedOutboundLink";
 import { JsonLd } from "@/components/JsonLd";
 import { artworks, getArtworkBySlug, getArtworksByCategory } from "@/data/artworks";
 import { biography } from "@/data/biography";
@@ -125,6 +127,10 @@ export default async function ArtworkPage({ params }: PageProps<"/obra/[slug]">)
   return (
     <article className="pb-16 pt-24 md:pb-24 md:pt-28">
       <JsonLd data={jsonLd} />
+      <ArtworkPageViewTracker
+        artworkName={artwork.title}
+        artworkCategory={category?.label ?? artwork.category}
+      />
 
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <nav aria-label="Caminho" className="text-xs uppercase tracking-[0.16em] text-ink-muted">
@@ -201,14 +207,16 @@ export default async function ArtworkPage({ params }: PageProps<"/obra/[slug]">)
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
+              <TrackedOutboundLink
                 href={interestHref}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-solid-dark"
+                eventName="whatsapp_click"
+                linkLocation="artwork"
               >
                 Tenho interesse nesta obra
-              </a>
+              </TrackedOutboundLink>
               <Link href="/contato" className="btn-outline-dark">
                 Outras formas de contato
               </Link>
